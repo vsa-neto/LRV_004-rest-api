@@ -23,10 +23,11 @@ class CarController extends Controller
         return Car::findOrFail($id);
     }
 
-    public function update(CarRequest $request, Car $Car)
+    public function update(CarRequest $request, Car $car)
     {
-        $Car->fill($request->validated());
-        return $Car->save();
+        // $car->update($request->validated());
+        $car->update($request->safe()->only(['brand', 'model', 'price']));
+        return $car;
     }
 
     public function destroy(Car $Car)

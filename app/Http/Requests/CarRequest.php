@@ -17,7 +17,7 @@ class CarRequest extends FormRequest
         return [
             'brand' => ['required', 'string'],
             'model' => ['required', 'string'],
-            'price' => ['required', 'unsignedInteger'],
+            'price' => ['required', 'integer', 'min:0'],
         ];
     }
 }
